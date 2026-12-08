@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aviso de privacidad y cookies | Vitrina</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-vitrina" aria-label="Menú principal">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-gem"></i> Vitrina</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+          <li class="nav-item"><a class="nav-link" href="publicar.html">Publicar</a></li>
+          <li class="nav-item"><a class="nav-link" href="mis-ofertas.html">Mis ofertas</a></li>
+          </ul>
+          <div id="zonaSesion" class="d-flex gap-2 align-items-center py-2 py-lg-0"></div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido" class="container mt-4 texto-legal">
+    <h1 class="h3">Aviso de privacidad integral</h1>
+    <p class="text-muted small">Última actualización: 7 de diciembre de 2026</p>
+    <div class="alert alert-light border small">Vitrina es un proyecto académico del curso Desarrollo de Aplicaciones y Servicios Web (ITESO). No se realizan pagos ni envíos reales. Este aviso describe cómo trata la aplicación los datos de quienes se registran, de acuerdo con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (publicada en el DOF el 20 de marzo de 2025).</div>
+
+    <h2 class="h5 mt-4">1. Responsable</h2>
+    <p>El Equipo 1 del curso (Sergio Aguilar Rojo, Paulina Campillo Baldwin y Alan Castellón Sánchez) es responsable del tratamiento de los datos personales que se recaban en Vitrina.</p>
+
+    <h2 class="h5 mt-4">2. Datos que recabamos</h2>
+    <ul>
+      <li><strong>Al registrarte:</strong> nombre y correo electrónico. La contraseña nunca se guarda: sólo se almacena su hash bcrypt.</li>
+      <li><strong>Al usar la plataforma:</strong> coleccionables que publicas (texto e imágenes), subastas que abres y ofertas que realizas, con su monto, fecha y hora.</li>
+      <li><strong>Datos técnicos:</strong> las cookies descritas en la sección 7. El proveedor de hospedaje registra de forma automática la dirección IP y el navegador de cada petición para fines de operación y seguridad.</li>
+    </ul>
+    <p>No recabamos datos personales sensibles ni datos financieros o patrimoniales: Vitrina no procesa pagos.</p>
+
+    <h2 class="h5 mt-4">3. Finalidades</h2>
+    <p>Usamos tus datos para: crear y administrar tu cuenta; identificarte cuando inicias sesión; registrar tus publicaciones y ofertas; mostrar el historial público de cada subasta y determinar al ganador; y proteger la plataforma (por ejemplo, invalidar sesiones cerradas). No usamos tus datos para publicidad ni para perfilarte, y no hay finalidades secundarias.</p>
+
+    <h2 class="h5 mt-4">4. Qué información es pública</h2>
+    <p>Para que el historial de ofertas se pueda auditar, cualquier visitante ve el monto, la fecha y un nombre abreviado de quien ofertó (nombre y la inicial del apellido, por ejemplo "Luis M."). En tus publicaciones se muestra tu nombre como vendedor. Tu correo nunca se muestra a otros usuarios; sólo lo ven los administradores.</p>
+
+    <h2 class="h5 mt-4">5. Con quién se comparten</h2>
+    <p>No vendemos ni cedemos tus datos. Para funcionar usamos dos encargados que los tratan sólo por cuenta nuestra: <strong>MongoDB Atlas</strong> (base de datos) y <strong>Render</strong> (hospedaje de la aplicación). Sus servidores pueden estar fuera de México. Sólo entregaríamos información a una autoridad que la requiera conforme a la ley.</p>
+
+    <h2 class="h5 mt-4">6. Cómo protegemos tus datos</h2>
+    <ul>
+      <li>Contraseñas con hash bcrypt (factor de costo 12).</li>
+      <li>Conexión cifrada (HTTPS) entre tu navegador y el servidor, y entre el servidor y la base de datos.</li>
+      <li>La sesión vive en una cookie <code>httpOnly</code>: el JavaScript de la página no puede leerla.</li>
+      <li>Al cerrar sesión, el token se agrega a una lista de revocados y deja de servir aunque no haya vencido.</li>
+      <li>Cada operación protegida vuelve a validar tu sesión y tu rol en el servidor.</li>
+    </ul>
+
+    <h2 class="h5 mt-4" id="cookies">7. Cookies</h2>
+    <p>Vitrina usa sólo dos cookies propias. No usa cookies de terceros, de analítica ni de publicidad.</p>
+    <div class="table-responsive">
+      <table class="table table-bordered bg-white small">
+        <caption>Cookies que usa Vitrina</caption>
+        <thead><tr><th scope="col">Cookie</th><th scope="col">Tipo</th><th scope="col">Para qué sirve</th><th scope="col">Duración</th><th scope="col">Atributos</th></tr></thead>
+        <tbody>
+          <tr><td><code>vitrina_token</code></td><td>Estrictamente necesaria</td><td>Guarda tu sesión (token JWT con tu identificador, nombre y rol). Sin ella no se puede iniciar sesión.</td><td>2 horas</td><td>HttpOnly, Secure, SameSite=Lax</td></tr>
+          <tr><td><code>vitrina_prefs</code></td><td>De preferencias</td><td>Recuerda si prefieres ver el catálogo en cuadrícula o en lista. Sólo se crea cuando cambias la vista y la puedes borrar desde tu perfil.</td><td>30 días</td><td>Secure, SameSite=Lax</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Puedes bloquear o borrar las cookies desde la configuración de tu navegador. Si bloqueas <code>vitrina_token</code> podrás consultar el catálogo, pero no iniciar sesión.</p>
+
+    <h2 class="h5 mt-4">8. Derechos ARCO y revocación</h2>
+    <p>Puedes acceder a tus datos, rectificarlos, cancelarlos u oponerte a su tratamiento, y revocar tu consentimiento. Tu nombre lo puedes corregir tú mismo desde <a href="perfil.html">Mi perfil</a>. Para cualquier otra solicitud escribe a los integrantes del equipo indicando tu correo registrado; la respuesta se da en un máximo de 20 días hábiles. Si pides la cancelación, tu cuenta se desactiva y tus ofertas en subastas ya cerradas se conservan para no alterar el historial de esas subastas.</p>
+
+    <h2 class="h5 mt-4">9. Cambios a este aviso</h2>
+    <p>Cualquier cambio se publicará en esta misma página con su fecha de actualización.</p>
+  </main>
+
+  <footer class="bg-vitrina text-white-50 py-4 mt-5">
+    <div class="container small">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <p class="mb-1 text-white"><i class="bi bi-gem"></i> Vitrina · Compra y subasta de coleccionables</p>
+          <p class="mb-0">Proyecto de Desarrollo de Aplicaciones y Servicios Web · ITESO · Otoño 2026 · Equipo 1</p>
+        </div>
+        <nav class="col-md-6 text-md-end" aria-label="Enlaces legales">
+          <a class="link-light me-3" href="privacidad.html">Aviso de privacidad y cookies</a>
+          <a class="link-light" href="terminos.html">Términos y condiciones</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="assets/js/paginas/simple.js"></script>
+</body>
+</html>

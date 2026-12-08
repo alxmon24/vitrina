@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publicar coleccionable | Vitrina</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-vitrina" aria-label="Menú principal">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-gem"></i> Vitrina</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="publicar.html">Publicar</a></li>
+          <li class="nav-item"><a class="nav-link" href="mis-ofertas.html">Mis ofertas</a></li>
+          </ul>
+          <div id="zonaSesion" class="d-flex gap-2 align-items-center py-2 py-lg-0"></div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido" class="container mt-4">
+    <h1 class="h3">Publicar un coleccionable</h1>
+    <p class="text-muted">Los campos con * son obligatorios. Puedes abrir la subasta ahora o más tarde desde tu perfil.</p>
+    <div id="mensajePublicar"></div>
+    <form id="formPublicar" class="row g-4" novalidate>
+      <section class="col-lg-7">
+        <div class="card card-body">
+          <h2 class="h6 text-vitrina">Datos del artículo</h2>
+          <div class="mb-3">
+            <label for="pubNombre" class="form-label">Nombre *</label>
+            <input id="pubNombre" name="nombre" class="form-control" maxlength="120" minlength="3" required placeholder="Ej. Game Boy original DMG-01">
+            <div class="invalid-feedback">Entre 3 y 120 caracteres.</div>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-sm-6">
+              <label for="pubCategoria" class="form-label">Categoría *</label>
+              <select id="pubCategoria" name="categoria" class="form-select" required><option value="">Selecciona...</option></select>
+              <div class="invalid-feedback">Selecciona una categoría.</div>
+            </div>
+            <div class="col-sm-3">
+              <label for="pubCondicion" class="form-label">Condición *</label>
+              <select id="pubCondicion" name="condicion" class="form-select" required>
+                <option value="">...</option><option>Nuevo</option><option>Como nuevo</option><option>Usado</option><option>Para restaurar</option>
+              </select>
+              <div class="invalid-feedback">Elige una.</div>
+            </div>
+            <div class="col-sm-3">
+              <label for="pubAnio" class="form-label">Año *</label>
+              <input id="pubAnio" name="anio" type="number" class="form-control" min="1800" step="1" required>
+              <div class="invalid-feedback" id="errorAnio">Año inválido.</div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="pubDescripcion" class="form-label">Descripción *</label>
+            <textarea id="pubDescripcion" name="descripcion" class="form-control" rows="4" minlength="20" maxlength="2000" required placeholder="Estado real de la pieza, qué incluye, detalles..."></textarea>
+            <div class="form-text"><span id="contadorDescripcion">0</span>/2000 caracteres (mínimo 20).</div>
+            <div class="invalid-feedback">Escribe al menos 20 caracteres.</div>
+          </div>
+          <div>
+            <label for="pubImagen" class="form-label">Imagen (JPG, PNG o WebP, máximo 2 MB)</label>
+            <input id="pubImagen" name="imagen" type="file" class="form-control" accept="image/jpeg,image/png,image/webp">
+            <div class="invalid-feedback" id="errorImagen"></div>
+            <img id="vistaPrevia" class="img-thumbnail mt-2 d-none vista-previa" alt="Vista previa de la imagen">
+          </div>
+        </div>
+      </section>
+      <section class="col-lg-5">
+        <div class="card card-body">
+          <div class="form-check form-switch mb-3">
+            <input class="form-check-input" type="checkbox" role="switch" id="pubAbrirSubasta" checked>
+            <label class="form-check-label fw-semibold" for="pubAbrirSubasta">Abrir una subasta para este artículo</label>
+          </div>
+          <fieldset id="camposSubasta">
+            <legend class="visually-hidden">Datos de la subasta</legend>
+            <div class="row g-3">
+              <div class="col-6">
+                <label for="pubPrecio" class="form-label">Precio inicial *</label>
+                <div class="input-group"><span class="input-group-text">$</span><input id="pubPrecio" type="number" class="form-control" min="1" step="1" required></div>
+              </div>
+              <div class="col-6">
+                <label for="pubIncremento" class="form-label">Incremento mínimo *</label>
+                <div class="input-group"><span class="input-group-text">$</span><input id="pubIncremento" type="number" class="form-control" min="1" step="1" value="50" required></div>
+              </div>
+              <div class="col-12">
+                <label for="pubInicio" class="form-label">Inicio (vacío = ahora)</label>
+                <input id="pubInicio" type="datetime-local" class="form-control">
+              </div>
+              <div class="col-12">
+                <label for="pubFin" class="form-label">Cierre *</label>
+                <input id="pubFin" type="datetime-local" class="form-control" required>
+                <div class="invalid-feedback" id="errorFin">La fecha de cierre debe ser futura y posterior al inicio.</div>
+              </div>
+            </div>
+          </fieldset>
+          <div id="erroresSubasta" class="text-danger small mt-2"></div>
+          <button class="btn btn-warning w-100 mt-3" type="submit" id="botonPublicar"><i class="bi bi-upload"></i> Publicar</button>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <footer class="bg-vitrina text-white-50 py-4 mt-5">
+    <div class="container small">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <p class="mb-1 text-white"><i class="bi bi-gem"></i> Vitrina · Compra y subasta de coleccionables</p>
+          <p class="mb-0">Proyecto de Desarrollo de Aplicaciones y Servicios Web · ITESO · Otoño 2026 · Equipo 1</p>
+        </div>
+        <nav class="col-md-6 text-md-end" aria-label="Enlaces legales">
+          <a class="link-light me-3" href="privacidad.html">Aviso de privacidad y cookies</a>
+          <a class="link-light" href="terminos.html">Términos y condiciones</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="assets/js/paginas/publicar.js"></script>
+</body>
+</html>

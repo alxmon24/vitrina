@@ -1,0 +1,159 @@
+/* Colores de Vitrina */
+:root {
+  --vitrina-azul: #1d2b4f;
+  --vitrina-azul-claro: #2e4170;
+  --vitrina-ambar: #f2a900;
+}
+
+body {
+  background-color: #f5f6fa;
+}
+
+.bg-vitrina {
+  background-color: var(--vitrina-azul);
+}
+
+.text-vitrina {
+  color: var(--vitrina-azul);
+}
+
+.btn-vitrina {
+  background-color: var(--vitrina-azul);
+  color: #fff;
+}
+
+.btn-vitrina:hover {
+  background-color: var(--vitrina-azul-claro);
+  color: #fff;
+}
+
+.btn-outline-vitrina {
+  border-color: var(--vitrina-azul);
+  color: var(--vitrina-azul);
+}
+
+.btn-outline-vitrina:hover {
+  background-color: var(--vitrina-azul);
+  color: #fff;
+}
+
+.navbar-brand .bi-gem {
+  color: var(--vitrina-ambar);
+}
+
+/* Portada */
+.hero {
+  background: linear-gradient(135deg, var(--vitrina-azul), var(--vitrina-azul-claro));
+  color: #fff;
+}
+
+/* Tarjetas de categoría */
+.categoria {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 18px 10px;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+  color: var(--vitrina-azul);
+  text-align: center;
+}
+
+.categoria i {
+  font-size: 1.8rem;
+  color: var(--vitrina-ambar);
+}
+
+.categoria:hover {
+  border-color: var(--vitrina-ambar);
+}
+
+/* Tarjetas de artículos */
+.tarjeta-item img {
+  height: 170px;
+  object-fit: contain;
+  background: #fff;
+  padding: 8px;
+}
+
+.precio {
+  color: var(--vitrina-azul);
+}
+
+/* El pie de página se queda abajo aunque la página sea corta */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* ---------- Agregado para la versión final ---------- */
+
+/* Enlace "Saltar al contenido" visible sólo con teclado */
+.visually-hidden-focusable:focus {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2000;
+  padding: 6px 12px;
+  background: #fff;
+  border-radius: 6px;
+}
+
+.categoria {
+  height: 100%;
+}
+
+/* Vista de lista del catálogo */
+.tarjeta-item .imagen-lista {
+  width: 100%;
+  height: 170px;
+  object-fit: contain;
+  background: #fff;
+  padding: 8px;
+}
+
+@media (min-width: 576px) {
+  .tarjeta-item .imagen-lista {
+    width: 200px;
+    flex-shrink: 0;
+  }
+}
+
+.imagen-detalle {
+  max-height: 460px;
+  object-fit: contain;
+}
+
+.miniatura {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+}
+
+.vista-previa {
+  max-height: 160px;
+}
+
+.texto-legal {
+  max-width: 860px;
+}
+
+.nav-pills .nav-link.active {
+  background-color: var(--vitrina-azul);
+}
+
+.page-item.active .page-link {
+  background-color: var(--vitrina-azul);
+  border-color: var(--vitrina-azul);
+}
+
+.page-link {
+  color: var(--vitrina-azul);
+}

@@ -1,0 +1,36 @@
+{
+  "name": "vitrina",
+  "version": "1.0.0",
+  "description": "Vitrina: plataforma web de compra y subasta de artículos coleccionables (DASW ESI3124N, Equipo 1)",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon --env-file=.env src/server.js",
+    "seed": "node --env-file=.env src/seed/seed.js",
+    "smoke": "node --env-file=.env scripts/smoke.js"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
+  "author": "Equipo 1: Sergio Aguilar Rojo, Paulina Campillo Baldwin, Alan Castellón Sánchez",
+  "license": "ISC",
+  "nodemonConfig": {
+    "ignore": [
+      "public/*",
+      "test/*"
+    ]
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "express-validator": "^7.3.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.2",
+    "multer": "^2.5.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

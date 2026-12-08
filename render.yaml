@@ -1,0 +1,21 @@
+# Blueprint de Render: New → Blueprint → elegir este repositorio
+services:
+  - type: web
+    name: vitrina
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/salud
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_EXPIRES_IN
+        value: 2h
+      - key: SEED_AUTOMATICO
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false

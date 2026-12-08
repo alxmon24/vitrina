@@ -1,0 +1,128 @@
+# Vitrina · pruebas de la API con REST Client (VS Code)
+# 1) npm run dev   2) ejecutar las peticiones en orden con "Send Request"
+# REST Client guarda las cookies entre peticiones, así que después del login
+# la cookie vitrina_token viaja sola (igual que en el navegador).
+# Para probar en producción cambia @host por la URL de Render.
+
+@host = http://localhost:3000
+
+### 1. Salud del servidor
+GET {{host}}/api/salud
+
+### 2. Categorías (público)
+GET {{host}}/api/categorias
+
+### 3. Catálogo con búsqueda, filtros y paginación (público)
+GET {{host}}/api/coleccionables?q=nintendo&estado=activa,programada&pagina=1&limite=6
+
+### 4. Error: precio mínimo mayor que el máximo → 400
+GET {{host}}/api/coleccionables?min=900&max=100
+
+### 5. Subastas activas (público)
+# @name activas
+GET {{host}}/api/subastas?estado=activa&limite=4
+
+### 6. Detalle de una subasta con historial de ofertas (público)
+GET {{host}}/api/subastas/{{activas.response.body.$.datos[0].id}}
+
+### 7. Error: ofertar sin sesión → 401
+POST {{host}}/api/ofertas
+Content-Type: application/json
+
+{ "subasta": "{{activas.response.body.$.datos[0].id}}", "monto": 999999 }
+
+### 8. Registro: contraseña sin mayúscula ni número → 400
+POST {{host}}/api/auth/registro
+Content-Type: application/json
+
+{ "nombre": "Prueba REST", "correo": "prueba.rest@vitrina.mx", "contrasena": "debil" }
+
+### 9. Registro correcto → 201 (la segunda vez responde 409)
+POST {{host}}/api/auth/registro
+Content-Type: application/json
+
+{ "nombre": "Prueba REST", "correo": "prueba.rest@vitrina.mx", "contrasena": "Prueba2026" }
+
+### 10. Login incorrecto → 401
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "correo": "luis@vitrina.mx", "contrasena": "Equivocada1" }
+
+### 11. Login usuario registrado → 200 + cookie vitrina_token (HttpOnly, 2 h)
+# @name login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "correo": "luis@vitrina.mx", "contrasena": "Vitrina2026" }
+
+### 12. ¿Quién soy? (lee la cookie)
+GET {{host}}/api/auth/sesion
+
+### 13. Oferta por debajo del mínimo → 400
+POST {{host}}/api/ofertas
+Content-Type: application/json
+
+{ "subasta": "{{activas.response.body.$.datos[0].id}}", "monto": 1 }
+
+### 14. Mis ofertas (dueño)
+GET {{host}}/api/usuarios/{{login.response.body.$.usuario.id}}/ofertas
+
+### 15. Error: un usuario registrado en el panel de admin → 403
+GET {{host}}/api/admin/usuarios
+
+### 16. Preferencias: crea/actualiza la cookie vitrina_prefs (30 días)
+PUT {{host}}/api/preferencias
+Content-Type: application/json
+
+{ "vista": "lista" }
+
+### 17. Preferencias: leer
+GET {{host}}/api/preferencias
+
+### 18. Preferencias: borrar la cookie
+DELETE {{host}}/api/preferencias
+
+### 19. Renovar sesión (nueva cookie de 2 h, el token anterior se revoca)
+POST {{host}}/api/auth/renovar
+
+### 20. Cerrar sesión (revoca el token y borra la cookie)
+POST {{host}}/api/auth/logout
+
+### 21. Login administrador
+# @name admin
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "correo": "admin@vitrina.mx", "contrasena": "Vitrina2026" }
+
+### 22. Resumen del panel (sólo administrador)
+GET {{host}}/api/admin/resumen
+
+### 23. Crear categoría (sólo administrador) → 201
+# @name categoria
+POST {{host}}/api/admin/categorias
+Content-Type: application/json
+
+{ "nombre": "Monedas y billetes", "descripcion": "Numismática", "icono": "bi-coin" }
+
+### 24. Editar categoría
+PUT {{host}}/api/admin/categorias/{{categoria.response.body.$.id}}
+Content-Type: application/json
+
+{ "nombre": "Monedas y billetes antiguos", "descripcion": "Numismática", "icono": "bi-coin" }
+
+### 25. Eliminar categoría vacía → 204
+DELETE {{host}}/api/admin/categorias/{{categoria.response.body.$.id}}
+
+### 26. Usuarios (sólo administrador)
+GET {{host}}/api/admin/usuarios
+
+### 27. Últimas ofertas de la plataforma (sólo administrador)
+GET {{host}}/api/admin/ofertas
+
+### 28. Ruta inexistente → 404 JSON
+GET {{host}}/api/no-existe
+
+### 29. Cerrar sesión del administrador
+POST {{host}}/api/auth/logout
